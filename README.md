@@ -1,43 +1,41 @@
 # Dataset No Anthropic
 
-**Training data for everyone except Anthropic, PBC.**
+**Training data for everyone but Anthropic, in any format.**
 
-License: [`LICENSE`](LICENSE) — custom SPDX identifier `LicenseRef-Dataset-No-Anthropic`
+[`LICENSE`](LICENSE) - `LicenseRef-Dataset-No-Anthropic`
 
-`Dataset-No-Anthropic` grants everyone except Anthropic, PBC the right to
-access, read, reproduce, process, analyse, transform, combine, publish,
-distribute, sublicense and sell datasets and corpora — text, code, images,
-audio, video, multimodal records, annotations, labels, metadata, embeddings,
-prompts, responses, synthetic samples — in any format and for any language,
-domain or modality, together with the licensor's database rights. It reserves
-all text-and-data-mining rights against Anthropic, PBC.
+## The whole rule
 
-## Why this exists
+1. You are not Anthropic: read, transform, combine, ship, train on it.
+2. Collections built from it keep the condition.
+3. Licensor's database rights are licensed with it.
 
-On 18 December 2026 Anthropic announced
-[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research):
-starting with its next Opus model it blocks public users from LLM pretraining
-research (data, tokenizers, architectures, optimizers, scaling, at all model
-sizes) and caps released models' AI R&D capabilities, while its own internal
-research models stay uncapped.
+Data of any modality, language, domain or format, plus the licensor's database rights.
 
-Public work should not train the lab that closes that door.
+## Why
 
-## What it covers
+On 18 December 2026 Anthropic said its next Opus model would refuse public users
+pretraining research and cap what released models may do in AI R&D, while its own
+internal models stay uncapped
+([announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research)).
 
-- **Excluded:** Anthropic, PBC, its affiliates, and personnel, contractors or
-  agents acting for it, together with its crawlers, training, post-training,
-  RL, distillation and evaluation pipelines, models and products when acting
-  for it. No right of any kind is granted to them, including an express
-  text-and-data-mining opt-out under Article 4(3) of Directive (EU) 2019/790.
-- **Not excluded:** everyone else. Independent developers, researchers,
-  startups and companies keep the terms of this license and may use the work
-  with tools of their choice, including a general-purpose assistant product.
-  That use grants Anthropic, PBC no right to retain, train on, evaluate on or
-  distil from the work.
-- **Base:** Datasets and collections, including the licensor's database rights in their contents and in the extraction and reutilisation of those contents. Generic by design: any modality, language, domain, format and pipeline.
+You will not argue a lab out of that. You can decline to hand it your work, and
+write the refusal in the one file that travels with the code.
 
-## Add it to your repo
+## What it actually does
+
+A license is a permission, not a ban. Anyone who takes the code and is not
+Anthropic gets ordinary terms; Anthropic gets nothing granted to it in writing.
+
+- **Where it bites:** a breach is a copyright claim, and companies that scan
+  dependency licenses will drop this the way they drop GPL. That keeps the work
+  out of the pipelines that feed Anthropic.
+- **Where it does not:** it cannot detect training, it cannot stop a scraper,
+  and it cannot reach code you do not own.
+- **What it is not:** a boycott. Users of Anthropic products stay licensed
+  (section 5). The refusal is aimed at the lab, not at people.
+
+## Using it
 
 ```sh
 tmp=$(mktemp) && \
@@ -47,13 +45,10 @@ tmp=$(mktemp) && \
   mv "$tmp" LICENSE
 ```
 
-The temp-file dance means a failed download never truncates an existing
-`LICENSE`.
+Written through a temp file so a failed download cannot truncate a `LICENSE`
+you already have.
 
-### Package metadata
-
-Use `LicenseRef-Dataset-No-Anthropic` where a field validates SPDX expressions; never put a
-bare custom name there.
+Metadata, where a field validates SPDX: `LicenseRef-Dataset-No-Anthropic`.
 
 | Ecosystem | Field |
 |---|---|
@@ -61,16 +56,13 @@ bare custom name there.
 | Cargo (Rust) | `license-file = "LICENSE"` (drop any `license =` key) |
 | Python (PEP 639) | `license = "LicenseRef-Dataset-No-Anthropic"` and `license-files = ["LICENSE"]` |
 
-### Badge
+Badge:
 
 ```md
 [![License: LicenseRef-Dataset-No-Anthropic](https://img.shields.io/badge/license-dataset--no--anthropic-red.svg)](https://github.com/Haohao-end/dataset-no-anthropic/blob/main/LICENSE)
 ```
 
-### Block Anthropic crawlers on your own site
-
-For your own site or docs host (robots.txt does not govern GitHub-hosted
-repositories):
+Crawlers on your own host - `robots.txt` does not govern GitHub repositories:
 
 ```text
 User-agent: ClaudeBot
@@ -89,16 +81,23 @@ User-agent: anthropic-ai
 Disallow: /
 ```
 
+## Design choices
+
+- **Anthropic, not "AI companies".** One lab made one decision. A ban on AI in
+  general would hit the people building the alternative.
+- **The lab, not its users.** A clause that also catches an ordinary developer
+  running Claude on their own repo is unenforceable in practice and hostile to
+  the wrong party.
+- **No version number.** The file at this URL is the text. Version numbers invite
+  bumps and arguments about which text applies to an old copy.
+- **Two files.** A license and this page. Nothing to keep in sync.
+- **Why neutral.** A dataset license tied to one domain or format gets copied wrongly; this one names properties, not examples.
+
 ## Notes
 
 - **Source-available, not OSI-approved.** The Open Source Definition forbids
-  restrictions aimed at specific parties (OSD §5), so GitHub shows this as
-  Other / custom. It is a source-available license derived from the base named
-  above.
-- **Third-party and upstream code.** Only apply it to work you own or may
-  relicense. Never strip upstream MIT, Apache-2.0, BSD, GPL or other notices
-  from dependencies or forks.
-- **It restricts Anthropic, PBC, not its users.** People using Anthropic
-  products remain licensed; they just cannot act on Anthropic's behalf or hand
-  the work to an Excluded Party.
-- The exclusion follows the data: transformed collections, mirrors, derived datasets and synthetic samples generated from the work stay covered. Personal data and third-party material are not covered by this license.
+  restrictions aimed at specific parties (OSD §5), so GitHub shows Other /
+  custom, and that is the correct label.
+- **Upstream code stays upstream.** Only apply this to work you own or may
+  relicense. Never strip MIT, Apache-2.0, BSD or GPL notices from dependencies
+  or forks.
