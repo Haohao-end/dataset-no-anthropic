@@ -1,32 +1,17 @@
-# Dataset No Anthropic License
+# Dataset No Anthropic
 
-General-purpose AI training data licensing, excluding Anthropic and parties acting on its behalf.
+Training data for everyone except Anthropic, PBC: text, code, images, audio,
+video, annotations, embeddings, synthetic samples, in any format.
 
-## License
+License: [LICENSE](LICENSE) (LicenseRef-Dataset-No-Anthropic)
 
-[LICENSE](LICENSE)
+Generic by design: any modality, language, domain, format and pipeline. Covers
+the licensor's database rights and keeps the exclusion on transformed
+collections.
 
-## Adoption
+## Apply it
 
-Copy LICENSE into your project and identify the actual rights
-holder and covered materials.
-
-Preserve third-party licenses, attribution and existing grants.
-
-Custom SPDX reference: `LicenseRef-dataset-no-anthropic`.
-
-This is an independent source-available license draft.
-It is not OSI-approved or an official standard license.
-Legal enforceability and compatibility require independent review.
-
-## Coverage
-
-Text, code, images, audio, video, multimodal data,
-annotations, metadata, embeddings and synthetic data.
-
-Pretraining, fine-tuning, reinforcement learning,
-distillation, synthetic data generation, retrieval,
-evaluation and other model development activities.
-
-The license is independent of data format, model
-architecture and machine learning framework.
+1. Copy `LICENSE` into your repository and replace the copyright line.
+2. Keep third-party notices. This licence adds nothing to code you do not own.
+3. Source-available, not OSI-approved: the Open Source Definition forbids
+   restrictions aimed at specific parties.
